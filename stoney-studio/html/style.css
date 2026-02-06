@@ -1,0 +1,318 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+#desktop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 450px;
+    display: none;
+    z-index: 1000;
+    background: url('background.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+#icons {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.icon img {
+    width: 64px;
+    height: 64px;
+}
+
+.icon span {
+    margin-top: 5px;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+}
+
+#taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    display: none; /* Hidden initially */
+}
+
+#startMenu {
+    background: #0078d4;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#openWindows {
+    margin-left: 20px;
+}
+
+.window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    display: none;
+    z-index: 1000;
+}
+
+.window-header {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.window-header span {
+    display: none;
+}
+
+.window-header button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.window-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    background: url('studio_bg.jpg') no-repeat center center, rgba(255, 255, 255, 0.9);
+    background-size: cover;
+    height: calc(100% - 52px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.info-title {
+    font-weight: 700;
+    opacity: 0.95;
+}
+
+.info-value {
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.sales-panel {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    max-height: 240px;
+    overflow: auto;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.85);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Studio song list should be readable without being cramped */
+#popularityList {
+    flex: 1 1 auto;
+    max-height: none;
+    min-height: 220px;
+}
+
+.news-controls {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.tab-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    border-color: rgba(255,255,255,0.35);
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.sales-panel h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+
+.sales-summary {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.sales-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    font-size: 14px;
+}
+
+.sales-row:first-of-type {
+    border-top: none;
+}
+
+.sales-title {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 320px;
+}
+
+.sales-meta {
+    opacity: 0.95;
+    white-space: nowrap;
+}
+
+.register-hero {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.72)), url('artist_register.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.85);
+}
+
+.register-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.register-subtitle {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.status-text {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.85);
+}
+
+input, button {
+    margin: 5px 0;
+    padding: 8px;
+    font-size: 16px;
+}
+
+#studioWindow .window-content input {
+    width: 100%;
+}
+
+#studioWindow .window-content {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.studio-view {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.studio-view.active {
+    display: flex;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.85);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.view-title {
+    font-weight: 800;
+}
+
+#mySongsBackBtn {
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#studioWindow #popularityList {
+    flex: 1;
+    max-height: none;
+}
+
+#cdPlayerWindow .window-content iframe {
+    width: 100%;
+    height: 250px;
+}

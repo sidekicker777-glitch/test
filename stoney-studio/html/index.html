@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Windows 11 Desktop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="desktop">
+        <div id="icons">
+            <div class="icon" id="studioIcon">
+                <img src="studio_icon.png" alt="Stoney Studio">
+                <span>Stoney Studio</span>
+            </div>
+            <!-- Add more icons if needed -->
+        </div>
+    </div>
+
+    <div id="studioWindow" class="window">
+        <div class="window-header">
+            <span>Stoney Studio</span>
+            <button id="minimizeBtn">_</button>
+            <button id="closeBtn">X</button>
+        </div>
+        <div class="window-content">
+            <div id="studioMainView" class="studio-view active">
+                <div id="studioHeaderBar" class="info-bar" style="display:none;">
+                    <div class="info-title">Artist:</div>
+                    <div id="artistNameDisplay" class="info-value">—</div>
+                    <div class="info-title" style="margin-left:10px;">Tier:</div>
+                    <div id="artistTierDisplay" class="info-value">—</div>
+                </div>
+                <input id="songTitle" placeholder="Song Title">
+                <input id="songLink" placeholder="YouTube Link">
+                <input id="artworkLink" placeholder="Artwork URL">
+                <input id="cdAmount" type="number" min="10" max="100" value="10">
+                <button id="burnBtn">Burn CDs</button>
+                <button id="sellBtn">Sell CDs</button>
+                <button id="checkBtn">Check Popularity</button>
+                <button id="allSalesBtn">Check All Sales</button>
+                <button id="mySongsBtn">My Songs</button>
+                <button id="convertBtn">Convert to Vinyl</button>
+                <div id="popularityList" class="sales-panel" aria-live="polite"></div>
+            </div>
+
+            <div id="mySongsView" class="studio-view">
+                <div class="view-header">
+                    <button id="mySongsBackBtn" type="button">Back</button>
+                    <div class="view-title">My Songs</div>
+                </div>
+                <div id="mySongsList" class="sales-panel" aria-live="polite"></div>
+            </div>
+
+            <div id="allSalesView" class="studio-view">
+                <div class="view-header">
+                    <button id="allSalesBackBtn" type="button">Back</button>
+                    <div class="view-title">All Sales</div>
+                </div>
+                <div id="allSalesList" class="sales-panel" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerWindow" class="window">
+        <div class="window-header">
+            <span>Artist Registration</span>
+            <button id="registerCloseBtn">X</button>
+        </div>
+        <div class="window-content">
+            <div class="register-hero">
+                <div class="register-title">Enter the Industry</div>
+                <div class="register-subtitle">Register your artist name to start releasing music.</div>
+            </div>
+            <input id="artistNameInput" placeholder="Artist Name">
+            <button id="registerArtistBtn">Register Artist</button>
+            <div id="registerStatus" class="status-text"></div>
+        </div>
+    </div>
+
+    <div id="cdPlayerWindow" class="window">
+        <div class="window-header">
+            <span>CD Player</span>
+            <button id="cdMinimizeBtn">_</button>
+            <button id="cdCloseBtn">X</button>
+        </div>
+        <div class="window-content">
+            <div id="youtubePlayer" style="width:560px;height:315px;"></div>
+            <button id="playBtn">Play</button>
+            <button id="hideBtn">Hide</button>
+        </div>
+    </div>
+
+    <div id="labelWindow" class="window">
+        <div class="window-header">
+            <span>Record Label Management</span>
+            <button id="labelMinimizeBtn">_</button>
+            <button id="labelCloseBtn">X</button>
+        </div>
+        <div class="window-content">
+            <button id="purchaseLabelBtn">Purchase Label ($200k)</button>
+            <input id="labelName" placeholder="Label Name">
+            <button id="setLabelNameBtn">Set Name</button>
+            <input id="labelIcon" placeholder="Icon URL (recommended 64x64)">
+            <button id="setLabelIconBtn">Set Icon</button>
+            <hr>
+            <input id="signArtistId" placeholder="Artist Server ID (online)">
+            <button id="signArtistBtn">Sign Artist</button>
+            <div id="labelInfo"></div>
+        </div>
+    </div>
+
+    <div id="newsWindow" class="window">
+        <div class="window-header">
+            <span>Music News</span>
+            <button id="newsMinimizeBtn">_</button>
+            <button id="newsCloseBtn">X</button>
+        </div>
+        <div class="window-content">
+            <div class="news-controls">
+                <button id="refreshNewsBtn">Refresh News</button>
+            </div>
+
+            <div class="tab-bar" id="newsTabs">
+                <button class="tab-btn active" data-tab="monthlyRanks" type="button">Monthly Ranks</button>
+                <button class="tab-btn" data-tab="monthlyAwards" type="button">Monthly Awards</button>
+                <button class="tab-btn" data-tab="yearlyRanks" type="button">Yearly Ranks</button>
+                <button class="tab-btn" data-tab="yearlyAwards" type="button">Yearly Awards</button>
+                <button class="tab-btn" data-tab="reviews" type="button">Reviews</button>
+            </div>
+
+            <div id="newsList" class="sales-panel" aria-live="polite"></div>
+        </div>
+    </div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="script.js"></script>
+</body>
+</html>
